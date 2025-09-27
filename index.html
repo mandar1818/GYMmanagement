@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Gym - Transform Your Body, Transform Your Life</title>
+    <!-- link CSS -->
+      <link rel="stylesheet" href="style.css">
+      <!-- link JS -->
+      <script src="main.js"></script>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            <h4>Total: $<span id="cart-total">0.00</span></h4>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">🏋️ FitZone</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('about')">About</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('equipment')">Equipment</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+                <button class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Transform Your Body, Transform Your Life</h1>
+                <p>Join FitZone and discover the best version of yourself with our state-of-the-art equipment, expert trainers, and supportive community.</p>
+                <a href="#" class="cta-button" onclick="showPage('services')">Start Your Journey</a>
+                <a href="#" class="cta-button cta-secondary" onclick="showPage('about')">Learn More</a>
+            </div>
+        </section>
+
+        <section class="features section">
+            <div class="container">
+                <h2 class="section-title">Why Choose FitZone?</h2>
+                <p class="section-subtitle">Discover what makes us the premier fitness destination for thousands of satisfied members</p>
+                <div class="grid-3">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">💪</div>
+                        <h3>Expert Trainers</h3>
+                        <p>Our certified personal trainers are here to guide you every step of the way with personalized workout plans and expert guidance.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🏋️</div>
+                        <h3>Premium Equipment</h3>
+                        <p>State-of-the-art fitness equipment from leading brands, regularly maintained and updated to ensure optimal performance.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Community Support</h3>
+                        <p>Join a supportive community of fitness enthusiasts who motivate and inspire each other to achieve their goals.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">⏰</div>
+                        <h3>24/7 Access</h3>
+                        <p>Open 24/7 to fit your busy schedule. Work out whenever it's convenient for you with our secure access system.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Goal-Oriented Programs</h3>
+                        <p>Customized fitness programs designed to help you reach your specific health and fitness objectives efficiently.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Proven Results</h3>
+                        <p>Thousands of success stories from members who have transformed their lives and achieved their fitness dreams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>About FitZone</h1>
+                <p>Your premier destination for fitness and wellness since 2015</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <h2>Our Story</h2>
+                        <p>Founded in 2015, FitZone has been at the forefront of the fitness revolution, helping thousands of people achieve their health and wellness goals. What started as a small local gym has grown into a premier fitness destination known for its cutting-edge equipment, expert trainers, and welcoming community.</p>
+                        
+                        <p>Our mission is simple: to provide a supportive, motivating environment where people of all fitness levels can work towards their goals. Whether you're a beginner taking your first steps into fitness or an experienced athlete looking to push your limits, FitZone is here to support your journey.</p>
+                        
+                        <p>We believe that fitness is not just about physical transformation – it's about building confidence, creating healthy habits, and becoming the best version of yourself.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h2>Our Mission</h2>
+                        <p>At FitZone, we're committed to making fitness accessible, enjoyable, and effective for everyone. Our team of certified trainers and fitness experts work tirelessly to create programs that deliver real results while keeping you motivated and engaged.</p>
+                        
+                        <p>We invest in the latest fitness technology and equipment to ensure you have access to the best tools for your fitness journey. From cardio machines with built-in entertainment systems to strength training equipment designed for optimal performance.</p>
+                        
+                        <p>What truly sets us apart is our people. Our trainers don't just count reps – they inspire, motivate, and celebrate your victories, no matter how small. Because at FitZone, every step forward is a victory worth celebrating.</p>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#" class="nav-link-btn" onclick="showPage('trainers')">Meet Our Trainers</a>
+                    <a href="#" class="nav-link-btn" onclick="showPage('location')">Find Our Locations</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>Our Services</h1>
+                <p>Choose the perfect membership plan for your fitness journey</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid-4">
+                    <div class="service-card glass-card">
+                        <div class="service-header">
+                            <div class="service-badge">🎉 FREE TRIAL</div>
+                            <h3>7-Day Free Trial</h3>
+                            <div class="price">FREE<span style="font-size: 1rem;"> for 7 days</span></div>
+                        </div>
+                        <div class="service-body">
+                            <ul class="service-features">
+                                <li>Full gym access for 7 days</li>
+                                <li>All group fitness classes</li>
+                                <li>Locker room facilities</li>
+                                <li>Fitness assessment</li>
+                                <li>Personal trainer consultation</li>
+                                <li>No commitment required</li>
+                            </ul>
+                            <button class="cta-button" style="width: 100%; background: linear-gradient(135deg, #28a745, #20c997);">Start Free Trial</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card glass-card">
+                        <div class="service-header">
+                            <h3>Basic Membership</h3>
+                            <div class="price">$29<span style="font-size: 1rem;">/month</span></div>
+                        </div>
+                        <div class="service-body">
+                            <ul class="service-features">
+                                <li>Access to gym equipment</li>
+                                <li>Locker room facilities</li>
+                                <li>Basic fitness assessment</li>
+                                <li>Group fitness classes</li>
+                                <li>Nutritional guidance</li>
+                                <li>Mobile app access</li>
+                            </ul>
+                            <button class="cta-button" style="width: 100%;">Choose Basic</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card glass-card">
+                        <div class="service-header">
+                            <div class="popular-badge">⭐ MOST POPULAR</div>
+                            <h3>Premium Membership</h3>
+                            <div class="price">$49<span style="font-size: 1rem;">/month</span></div>
+                        </div>
+                        <div class="service-body">
+                            <ul class="service-features">
+                                <li>Everything in Basic</li>
+                                <li>Personal training sessions (2/month)</li>
+                                <li>Advanced fitness tracking</li>
+                                <li>Priority class booking</li>
+                                <li>Sauna and steam room access</li>
+                                <li>Guest passes (2/month)</li>
+                                <li>Nutrition consultation</li>
+                            </ul>
+                            <button class="cta-button" style="width: 100%;">Choose Premium</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card glass-card">
+                        <div class="service-header">
+                            <h3>VIP Membership</h3>
+                            <div class="price">$79<span style="font-size: 1rem;">/month</span></div>
+                        </div>
+                        <div class="service-body">
+                            <ul class="service-features">
+                                <li>Everything in Premium</li>
+                                <li>Unlimited personal training</li>
+                                <li>Massage therapy sessions</li>
+                                <li>Exclusive VIP lounge access</li>
+                                <li>Unlimited guest passes</li>
+                                <li>Private shower facilities</li>
+                                <li>Concierge services</li>
+                            </ul>
+                            <button class="cta-button" style="width: 100%;">Choose VIP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Equipment Page -->
+    <div id="equipment" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>Equipment & Nutrition</h1>
+                <p>Premium fitness equipment and nutrition products for your complete wellness journey</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Cardio Equipment</h2>
+                <div class="grid-3">
+                    <div class="product-card glass-card">
+                        <div class="product-image">🏃‍♂️</div>
+                        <div class="product-content">
+                            <h3>Premium Treadmills</h3>
+                            <p>Professional-grade treadmills with advanced cushioning systems and interactive displays.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">Touch Screen</span>
+                                <span class="spec-tag">Heart Rate Monitor</span>
+                                <span class="spec-tag">Incline Control</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card glass-card">
+                        <div class="product-image">🚴‍♀️</div>
+                        <div class="product-content">
+                            <h3>Spin Bikes</h3>
+                            <p>High-performance indoor cycling bikes with magnetic resistance and performance tracking.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">Magnetic Resistance</span>
+                                <span class="spec-tag">Performance Tracking</span>
+                                <span class="spec-tag">Adjustable Seat</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card glass-card">
+                        <div class="product-image">⛷️</div>
+                        <div class="product-content">
+                            <h3>Elliptical Machines</h3>
+                            <p>Low-impact elliptical trainers with full-body workout capabilities and entertainment systems.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">Low Impact</span>
+                                <span class="spec-tag">Full Body</span>
+                                <span class="spec-tag">Entertainment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 4rem;">Strength Equipment</h2>
+                <div class="grid-3">
+                    <div class="product-card glass-card">
+                        <div class="product-image">🏋️</div>
+                        <div class="product-content">
+                            <h3>Free Weights</h3>
+                            <p>Complete range of dumbbells, barbells, and weight plates for all strength training needs.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">5-100 lbs</span>
+                                <span class="spec-tag">Olympic Bars</span>
+                                <span class="spec-tag">Rubber Coated</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card glass-card">
+                        <div class="product-image">🔧</div>
+                        <div class="product-content">
+                            <h3>Cable Machines</h3>
+                            <p>Multi-station cable systems with adjustable pulleys for versatile strength training.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">Multi-Station</span>
+                                <span class="spec-tag">Adjustable</span>
+                                <span class="spec-tag">Smooth Action</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card glass-card">
+                        <div class="product-image">🦵</div>
+                        <div class="product-content">
+                            <h3>Leg Press</h3>
+                            <p>Heavy-duty leg press machines with safety features and ergonomic design.</p>
+                            <div class="product-specs">
+                                <span class="spec-tag">Safety Locks</span>
+                                <span class="spec-tag">Ergonomic</span>
+                                <span class="spec-tag">Heavy Duty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 4rem;">Nutrition & Supplements</h2>
+                <div class="grid-4">
+                    <div class="product-card glass-card">
+                        <div class="product-image">🥤</div>
+                        <div class="product-content">
+                            <h3>Whey Protein Powder</h3>
+                            <p>Premium whey protein isolate for muscle building and recovery. 25g protein per serving.</p>
+                            <div class="product-price">$49.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">25g Protein</span>
+                                <span class="spec-tag">Fast Absorption</span>
+                                <span class="spec-tag">30 Servings</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Whey Protein Powder', 49.99, '🥤')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">💊</div>
+                        <div class="product-content">
+                            <h3>BCAA Capsules</h3>
+                            <p>Branched-chain amino acids for muscle recovery and endurance during intense workouts.</p>
+                            <div class="product-price">$29.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">2:1:1 Ratio</span>
+                                <span class="spec-tag">120 Capsules</span>
+                                <span class="spec-tag">Muscle Recovery</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('BCAA Capsules', 29.99, '💊')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">⚡</div>
+                        <div class="product-content">
+                            <h3>Pre-Workout Energy</h3>
+                            <p>High-performance pre-workout formula with caffeine, beta-alanine, and creatine for explosive energy.</p>
+                            <div class="product-price">$39.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">200mg Caffeine</span>
+                                <span class="spec-tag">Beta-Alanine</span>
+                                <span class="spec-tag">40 Servings</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pre-Workout Energy', 39.99, '⚡')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">🍫</div>
+                        <div class="product-content">
+                            <h3>Protein Bars</h3>
+                            <p>Delicious protein bars with 20g protein, perfect for post-workout recovery or healthy snacking.</p>
+                            <div class="product-price">$24.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">20g Protein</span>
+                                <span class="spec-tag">Low Sugar</span>
+                                <span class="spec-tag">12 Pack</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Protein Bars (12 Pack)', 24.99, '🍫')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">🥛</div>
+                        <div class="product-content">
+                            <h3>Mass Gainer Shake</h3>
+                            <p>High-calorie mass gainer with 50g protein and complex carbs for serious muscle building.</p>
+                            <div class="product-price">$59.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">50g Protein</span>
+                                <span class="spec-tag">1000+ Calories</span>
+                                <span class="spec-tag">20 Servings</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Mass Gainer Shake', 59.99, '🥛')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">🧪</div>
+                        <div class="product-content">
+                            <h3>Creatine Monohydrate</h3>
+                            <p>Pure creatine monohydrate for increased strength, power, and muscle volume during training.</p>
+                            <div class="product-price">$19.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">Pure Formula</span>
+                                <span class="spec-tag">Strength Boost</span>
+                                <span class="spec-tag">100 Servings</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Creatine Monohydrate', 19.99, '🧪')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">🥗</div>
+                        <div class="product-content">
+                            <h3>Multivitamin Complex</h3>
+                            <p>Complete daily multivitamin with essential vitamins and minerals for optimal health and performance.</p>
+                            <div class="product-price">$34.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">25 Vitamins</span>
+                                <span class="spec-tag">Daily Support</span>
+                                <span class="spec-tag">90 Tablets</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Multivitamin Complex', 34.99, '🥗')">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card glass-card">
+                        <div class="product-image">🍯</div>
+                        <div class="product-content">
+                            <h3>Natural Energy Honey</h3>
+                            <p>Organic honey sticks for natural energy boost during workouts. Perfect for endurance training.</p>
+                            <div class="product-price">$14.99</div>
+                            <div class="product-specs">
+                                <span class="spec-tag">Organic</span>
+                                <span class="spec-tag">Natural Energy</span>
+                                <span class="spec-tag">20 Sticks</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Natural Energy Honey', 14.99, '🍯')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Trainers Page -->
+    <div id="trainers" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>Expert Trainers</h1>
+                <p>Meet our certified fitness professionals dedicated to your success</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid-3">
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">👨‍💼</div>
+                        <h3>Mike Johnson</h3>
+                        <p><strong>Head Trainer & HIIT Specialist</strong></p>
+                        <p>10+ years experience in high-intensity training and athletic performance. Certified in CrossFit Level 2 and Precision Nutrition.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">HIIT Training</span>
+                            <span class="spec-tag">CrossFit</span>
+                            <span class="spec-tag">Athletic Performance</span>
+                            <span class="spec-tag">Nutrition</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">👩‍💼</div>
+                        <h3>Sarah Wilson</h3>
+                        <p><strong>Strength & Conditioning Coach</strong></p>
+                        <p>Former competitive powerlifter with expertise in strength training and body composition. NASM-CPT certified with specialization in corrective exercise.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">Strength Training</span>
+                            <span class="spec-tag">Powerlifting</span>
+                            <span class="spec-tag">Body Composition</span>
+                            <span class="spec-tag">Corrective Exercise</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">👨‍⚕️</div>
+                        <h3>Dr. Lisa Chen</h3>
+                        <p><strong>Yoga & Wellness Instructor</strong></p>
+                        <p>Registered Yoga Teacher (RYT-500) with background in physical therapy. Specializes in mindful movement and injury prevention.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">Yoga</span>
+                            <span class="spec-tag">Physical Therapy</span>
+                            <span class="spec-tag">Mindfulness</span>
+                            <span class="spec-tag">Injury Prevention</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">👩‍🎓</div>
+                        <h3>Maria Rodriguez</h3>
+                        <p><strong>Dance Fitness & Zumba Instructor</strong></p>
+                        <p>Professional dancer turned fitness instructor. Brings energy and fun to every workout with 8+ years of dance fitness experience.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">Zumba</span>
+                            <span class="spec-tag">Dance Fitness</span>
+                            <span class="spec-tag">Cardio</span>
+                            <span class="spec-tag">Group Classes</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">👨‍🏫</div>
+                        <h3>David Kim</h3>
+                        <p><strong>Spin & Cycling Coach</strong></p>
+                        <p>Former competitive cyclist with expertise in indoor cycling and endurance training. Certified Spinning instructor with motivational coaching style.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">Spin Classes</span>
+                            <span class="spec-tag">Cycling</span>
+                            <span class="spec-tag">Endurance</span>
+                            <span class="spec-tag">Motivation</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+
+                    <div class="glass-card" style="text-align: center;">
+                        <div style="width: 150px; height: 150px; background: var(--primary-gradient); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">🥊</div>
+                        <h3>Alex Thompson</h3>
+                        <p><strong>Boxing & Combat Sports Coach</strong></p>
+                        <p>Former amateur boxer with expertise in combat sports fitness. Specializes in boxing technique, self-defense, and high-intensity training.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem;">
+                            <span class="spec-tag">Boxing</span>
+                            <span class="spec-tag">Self-Defense</span>
+                            <span class="spec-tag">Combat Sports</span>
+                            <span class="spec-tag">HIIT</span>
+                        </div>
+                        <button class="cta-button" style="width: 100%; margin-top: 1.5rem;">Book Session</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Location Page -->
+    <div id="location" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>Our Locations</h1>
+                <p>Find the FitZone gym nearest to you</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div style="height: 400px; background: var(--accent-gradient); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; margin-bottom: 3rem; position: relative; overflow: hidden;">
+                    🗺️
+                    <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; text-align: center;">
+                        <p style="font-size: 1.2rem; margin: 0;">Interactive Map Coming Soon</p>
+                        <p style="font-size: 0.9rem; margin: 0; opacity: 0.8;">Visit our locations below</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <h4 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700;">🏢 Downtown FitZone</h4>
+                        <p><strong>Address:</strong><br>123 Fitness Street<br>Downtown District, City 12345</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 5:00 AM - 11:00 PM<br>Sat-Sun: 6:00 AM - 10:00 PM</p>
+                        <p><strong>Phone:</strong> (555) 123-4567</p>
+                        <p><strong>Features:</strong> Full gym, pool, sauna, group classes</p>
+                        <button class="cta-button" style="width: 100%; margin-top: 1rem;">Get Directions</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700;">🏘️ Suburban FitZone</h4>
+                        <p><strong>Address:</strong><br>456 Wellness Avenue<br>Suburban Area, City 12346</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 5:30 AM - 10:30 PM<br>Sat-Sun: 6:30 AM - 9:30 PM</p>
+                        <p><strong>Phone:</strong> (555) 234-5678</p>
+                        <p><strong>Features:</strong> Full gym, kids area, parking</p>
+                        <button class="cta-button" style="width: 100%; margin-top: 1rem;">Get Directions</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700;">🏖️ Beachside FitZone</h4>
+                        <p><strong>Address:</strong><br>789 Ocean Drive<br>Coastal Area, City 12347</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 6:00 AM - 10:00 PM<br>Sat-Sun: 7:00 AM - 9:00 PM</p>
+                        <p><strong>Phone:</strong> (555) 345-6789</p>
+                        <p><strong>Features:</strong> Outdoor training, beach access, yoga deck</p>
+                        <button class="cta-button" style="width: 100%; margin-top: 1rem;">Get Directions</button>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 style="color: #667eea; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700;">🏢 Business District FitZone</h4>
+                        <p><strong>Address:</strong><br>321 Corporate Plaza<br>Business District, City 12348</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 5:00 AM - 11:00 PM<br>Sat-Sun: 7:00 AM - 8:00 PM</p>
+                        <p><strong>Phone:</strong> (555) 456-7890</p>
+                        <p><strong>Features:</strong> Express workouts, corporate packages</p>
+                        <button class="cta-button" style="width: 100%; margin-top: 1rem;">Get Directions</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="hero" style="height: 60vh;">
+            <div class="hero-content">
+                <h1>Contact Us</h1>
+                <p>Get in touch with us - we'd love to hear from you!</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid-2">
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form onsubmit="submitContactForm(event)">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Preferred Location</label>
+                                <input type="text" id="location" name="location" placeholder="Downtown, Suburban, Beachside, or Business District">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <div>
+                                <strong>Main Location</strong><br>
+                                123 Fitness Street<br>
+                                Downtown District, City 12345
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <div>
+                                <strong>Phone</strong><br>
+                                (555) 123-4567
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>✉️</span>
+                            <div>
+                                <strong>Email</strong><br>
+                                info@fitzonegym.com
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>⏰</span>
+                            <div>
+                                <strong>Customer Service Hours</strong><br>
+                                Mon-Fri: 8:00 AM - 8:00 PM<br>
+                                Sat-Sun: 9:00 AM - 6:00 PM
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <div>
+                                <strong>Follow Us</strong><br>
+                                @FitZoneGym on all social platforms<br>
+                                Instagram | Facebook | Twitter | YouTube
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>💬</span>
+                            <div>
+                                <strong>Live Chat</strong><br>
+                                Available 24/7 on our website<br>
+                                Quick responses guaranteed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 FitZone Gym. All rights reserved. | Transform Your Body, Transform Your Life</p>
+            <p style="margin-top: 1rem; opacity: 0.8;">4 Locations | 50+ Expert Trainers | 10,000+ Happy Members</p>
+        </div>
+    </footer>
+    <script> </script>
+    </body>
+</html>
